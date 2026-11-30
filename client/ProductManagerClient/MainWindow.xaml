@@ -8,19 +8,38 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <TabControl>
-            <TabItem Header ="Καταχώρηση Προϊόντος">
-                <controls:AddProductControl/>
-            </TabItem>
-            <TabItem Header = "Αποθήκη &amp; Τιμολόγηση ">
-                <controls:InventoryControl/>
-            </TabItem>
-            <TabItem Header="Αναζήτηση &amp; Ελλείψεις">
-                <controls:SearchOrderControl/>
-            </TabItem>
+     
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
 
-        </TabControl>
+        <Border Grid.Column="0" Background="#610865" Padding="15">
+            <StackPanel>
+                
+                <TextBlock Text="Warehouse App" Foreground="White" FontSize="20" FontWeight="Bold" Margin="10,10,0,30"/>
 
+               
+                <Button x:Name="btnNavAdd" Content="➕  Καταχώρηση Προϊόντος" Click="btnNavAdd_Click"
+                    Height="42" Margin="0,0,0,8" HorizontalContentAlignment="Left" Padding="12,0"
+                    Background="#AD3DB3" Foreground="White" BorderThickness="0" FontSize="13" Cursor="Hand"/>
+
+               
+                <Button x:Name="btnNavInventory" Content="📦  Αποθήκη &amp; Τιμολόγηση" Click="btnNavInventory_Click"
+                    Height="42" Margin="0,0,0,8" HorizontalContentAlignment="Left" Padding="12,0"
+                    Background="Transparent" Foreground="#E3E3E3" BorderThickness="0" FontSize="13" Cursor="Hand"/>
+
+                
+                <Button x:Name="btnNavSearch" Content="🔍  Αναζήτηση &amp; Ελλείψεις" Click="btnNavSearch_Click"
+                    Height="42" Margin="0,0,0,8" HorizontalContentAlignment="Left" Padding="12,0"
+                    Background="Transparent" Foreground="#E3E3E3" BorderThickness="0" FontSize="13" Cursor="Hand"/>
+            </StackPanel>
+        </Border>
+
+
+        <Border Grid.Column="1" Background="#595A55">
+            <ContentControl x:Name="MainContentArea"/>
+        </Border>
     </Grid>
 </Window>

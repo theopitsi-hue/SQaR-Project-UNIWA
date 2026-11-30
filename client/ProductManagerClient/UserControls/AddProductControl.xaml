@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:ProductManagerClient.UserControls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid Margin="20" Background="White">
+    <Grid Margin="20" Background="Transparent">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="*"/>
@@ -22,8 +22,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-       
-        <TextBlock Grid.Row="0" Grid.Column="0" Text="Barcode (13 ψηφία):" Margin="0,0,10,15" VerticalAlignment="Center"/>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Barcode (13 ψηφία):" Foreground="#E3E3E3" Margin="0,0,10,15" VerticalAlignment="Center"/>
         <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,15">
             <TextBox x:Name="txtBarcode" Width="200" Height="25" VerticalContentAlignment="Center"/>
             <Button x:Name="btnCheck" Content="Έλεγχος" Width="70" Margin="10,0,0,0" />
@@ -31,7 +30,7 @@
         </StackPanel>
 
         
-        <TextBlock Grid.Row="1" Grid.Column="0" Text="Κατηγορία:" Margin="0,0,10,15" VerticalAlignment="Center"/>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Κατηγορία:" Foreground="#E3E3E3" Margin="0,0,10,15" VerticalAlignment="Center"/>
         <ComboBox x:Name="cmbCategory" Grid.Row="1" Grid.Column="1" Width="200" Height="25" HorizontalAlignment="Left" Margin="0,0,0,15">
             <ComboBoxItem Content="Ηλεκτρονικά" IsSelected="True"/>
             <ComboBoxItem Content="Καλλυντικά"/>
@@ -41,18 +40,18 @@
             <ComboBoxItem Content="Βιβλία"/>
         </ComboBox>
 
-        <TextBlock Grid.Row="2" Grid.Column="0" Text="Απόθεμα (Stock):" Margin="0,0,10,15" VerticalAlignment="Center"/>
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Απόθεμα (Stock):" Foreground="#E3E3E3" Margin="0,0,10,15" VerticalAlignment="Center"/>
         <TextBox x:Name="txtStock" Grid.Row="2" Grid.Column="1" Width="100" Height="25" HorizontalAlignment="Left" Margin="0,0,0,15"/>
 
-        <TextBlock Grid.Row="3" Grid.Column="0" Text="Τιμή Μονάδας (€):" Margin="0,0,10,15" VerticalAlignment="Center"/>
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Τιμή Μονάδας (€):" Foreground="#E3E3E3" Margin="0,0,10,15" VerticalAlignment="Center"/>
         <TextBox x:Name="txtPrice" Grid.Row="3" Grid.Column="1" Width="100" Height="25" HorizontalAlignment="Left" Margin="0,0,0,15"/>
 
         
-        <TextBlock Grid.Row="4" Grid.Column="0" Text="Έκπτωση (%):" Margin="0,0,10,15" VerticalAlignment="Center"/>
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Έκπτωση (%):" Foreground="#E3E3E3" Margin="0,0,10,15" VerticalAlignment="Center"/>
         <TextBox x:Name="txtDiscount" Grid.Row="4" Grid.Column="1" Width="100" Height="25" HorizontalAlignment="Left" Margin="0,0,0,15" Text="0"/>
 
-        
-        <Button x:Name="btnSaveProduct" Grid.Row="7" Grid.Column="1" Content="Καταχώρηση Προϊόντος" Width="180" Height="35" HorizontalAlignment="Left" Margin="173,99,0,-134"  Background="#FF007ACC" Foreground="White" FontWeight="Bold"/>
+
+        <Button x:Name="btnSaveProduct" Grid.Row="7" Grid.Column="1" Content="Καταχώρηση Προϊόντος" Width="180" Height="35" HorizontalAlignment="Left" Margin="173,99,0,-134"  Background="#AD3DB3" Foreground="White" FontWeight="Bold"/>
 
         
         <TextBlock x:Name="lblSystemMessage" Grid.Row="6" Grid.Column="1" Text="" Foreground="Green" FontWeight="Bold" Margin="0,5,0,0"/>

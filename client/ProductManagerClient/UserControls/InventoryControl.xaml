@@ -6,18 +6,36 @@
              xmlns:local="clr-namespace:ProductManagerClient.UserControls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid Margin="20" Background="White">
+    <Grid Margin="20" Background="Transparent">
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
-
             <RowDefinition Height="Auto"/>
-
             <RowDefinition Height="Auto"/>
-
         </Grid.RowDefinitions>
 
+       
+        <DataGrid x:Name="dgProducts" Grid.Row="0" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,20"
+              Background="#3A3A3A" 
+              Foreground="White" 
+              RowBackground="#454545" 
+              AlternatingRowBackground="#3A3A3A" 
+              BorderBrush="#686868" 
+              BorderThickness="1"
+              GridLinesVisibility="Horizontal" 
+              HorizontalGridLinesBrush="#555555">
 
-        <DataGrid x:Name="dgProducts" Grid.Row="0" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,20">
+           
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#2D2D30"/>
+                    <Setter Property="Foreground" Value="#E3E3E3"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                    <Setter Property="Padding" Value="10,8"/>
+                    <Setter Property="BorderBrush" Value="#555555"/>
+                    <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Barcode" Binding="{Binding Barcode}" Width="*"/>
                 <DataGridTextColumn Header="Κατηγορία" Binding="{Binding Category}" Width="*"/>
@@ -26,8 +44,10 @@
             </DataGrid.Columns>
         </DataGrid>
 
-
-        <GroupBox Grid.Row="1" Header="Ανάλυση Κόστους Επιλεγμένου Προϊόντος" Margin="0,0,0,20" Padding="10">
+        
+        <GroupBox Grid.Row="1" Header="Ανάλυση Κόστους Επιλεγμένου Προϊόντος" 
+              Foreground="#E3E3E3" Background="#3A3A3A" BorderBrush="#686868" 
+              Margin="0,0,0,20" Padding="15" FontWeight="SemiBold">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -37,31 +57,33 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0">
-                    <TextBlock Text="Αρχική Τιμή:" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <TextBlock x:Name="lblInitialPrice" Text="0.00 €"/>
+                    <TextBlock Text="Αρχική Τιμή:" Foreground="#BDBDBD" FontWeight="Normal" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="lblInitialPrice" Text="0.00 €" Foreground="White" FontSize="14"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="1">
-                    <TextBlock Text="Με Προμήθεια &amp; ΦΠΑ:" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <TextBlock x:Name="lblPriceWithTaxes" Text="0.00 €"/>
+                    <TextBlock Text="Με Προμήθεια &amp; ΦΠΑ:" Foreground="#BDBDBD" FontWeight="Normal" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="lblPriceWithTaxes" Text="0.00 €" Foreground="White" FontSize="14"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="2">
-                    <TextBlock Text="Ποσό Έκπτωσης:" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <TextBlock x:Name="lblDiscountAmount" Text="0.00 €"/>
+                    <TextBlock Text="Ποσό Έκπτωσης:" Foreground="#BDBDBD" FontWeight="Normal" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="lblDiscountAmount" Text="0.00 €" Foreground="White" FontSize="14"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="3">
-                    <TextBlock Text="Τελική Τιμή:" FontWeight="Bold" Foreground="#FF007ACC" Margin="0,0,0,5"/>
-                    <TextBlock x:Name="lblFinalPrice" Text="0.00 €" FontWeight="Bold" Foreground="#FF007ACC" FontSize="14"/>
+                    <TextBlock Text="Τελική Τιμή:" Foreground="#CE93D8" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="lblFinalPrice" Text="0.00 €" FontWeight="Bold" Foreground="#CE93D8" FontSize="16"/>
                 </StackPanel>
             </Grid>
         </GroupBox>
 
-
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
-            <TextBlock Text="Συνολικό Κόστος Αποθήκης: " FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
-            <TextBlock x:Name="lblTotalWarehouseCost" Text="0.00 €" FontSize="18" FontWeight="Bold" Foreground="Green" VerticalAlignment="Center" Margin="10,0,0,0"/>
-        </StackPanel>
+        
+        <Border Grid.Row="2" Background="#3A3A3A" BorderBrush="#686868" BorderThickness="1" Padding="15,10" HorizontalAlignment="Right">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Συνολικό Κόστος Αποθήκης: " Foreground="#E3E3E3" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
+                <TextBlock x:Name="lblTotalWarehouseCost" Text="0.00 €" FontSize="18" FontWeight="Bold" Foreground="#4ADE80" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </UserControl>

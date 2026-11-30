@@ -4,6 +4,17 @@
              xmlns:local="clr-namespace:ProductManagerClient"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <SolidColorBrush x:Key="AppBackground" Color="#F4F6F9"/>
+        <SolidColorBrush x:Key="CardBackground" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="PrimaryColor" Color="#1E3A8A"/>
+        <SolidColorBrush x:Key="SecondaryColor" Color="#64748B"/>
+        <SolidColorBrush x:Key="TextDark" Color="#1E293B"/>
+        <SolidColorBrush x:Key="SuccessColor" Color="#16A34A"/>
+        <SolidColorBrush x:Key="ErrorColor" Color="#DC2626"/>
+        <SolidColorBrush x:Key="test1" Color="#E6E49F"/>
+        <SolidColorBrush x:Key="test2" Color="#25291C"/>
+        <SolidColorBrush x:Key="purple" Color="#610865"/>
+        <SolidColorBrush x:Key="grey" Color="#595A55"/>
+        <SolidColorBrush x:Key="amethyst" Color="#AD3DB3"/>
     </Application.Resources>
 </Application>
