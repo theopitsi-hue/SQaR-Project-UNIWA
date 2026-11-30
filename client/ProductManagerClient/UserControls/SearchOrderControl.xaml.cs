@@ -16,14 +16,43 @@ using ManageProductsLib;
 
 namespace ProductManagerClient.UserControls
 {
-    /// <summary>
-    /// Interaction logic for SearchOrderControl.xaml
-    /// </summary>
     public partial class SearchOrderControl : UserControl
     {
-        public SearchOrderControl()
+        private List<Product> _products;
+
+        public SearchOrderControl(List<Product> products)
         {
             InitializeComponent();
+            _products = products;
+        }
+
+        // Αναζήτηση ανά Χώρα
+        private void btnSearchCountry_Click(object sender, RoutedEventArgs e)
+        {
+            string country = txtSearchCountry.Text.Trim();
+            if (string.IsNullOrEmpty(country))
+            {
+                MessageBox.Show("Πληκτρολογήστε μια χώρα (π.χ. Ελλάδα).", "Προσοχή", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            Product[] found = LibFunctions.CountryProducts(_products.ToArray(), country);
+            dgCountryProducts.ItemsSource = found.Select(p => new ProductRow(p)).ToList();
+        }
+
+        // Εντοπισμός Ελλείψεων ανά Χώρα & Όριο
+        private void btnFindShortages_Click(object sender, RoutedEventArgs e)
+        {
+            string country = txtShortageCountry.Text.Trim();
+            if (string.IsNullOrEmpty(country) || !int.TryParse(txtStockLimit.Text, out int limit) || limit < 0)
+            {
+                MessageBox.Show("Συμπληρώστε έγκυρη Χώρα και θετικό Όριο Αποθέματος.", "Σφάλμα", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            Product[] shortages = [];
+            LibFunctions.ProductsToOrder(_products.ToArray(), limit, country, ref shortages);
+            dgShortages.ItemsSource = shortages.Select(p => new ProductRow(p)).ToList();
         }
     }
 }

@@ -13,8 +13,11 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-       
-        <DataGrid x:Name="dgProducts" Grid.Row="0" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,20"
+
+        <!-- 1. Πίνακας Προϊόντων -->
+        <DataGrid x:Name="dgProducts" Grid.Row="0" 
+              SelectionChanged="dgProducts_SelectionChanged"
+              AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,20"
               Background="#3A3A3A" 
               Foreground="White" 
               RowBackground="#454545" 
@@ -24,7 +27,6 @@
               GridLinesVisibility="Horizontal" 
               HorizontalGridLinesBrush="#555555">
 
-           
             <DataGrid.ColumnHeaderStyle>
                 <Style TargetType="DataGridColumnHeader">
                     <Setter Property="Background" Value="#2D2D30"/>
@@ -38,13 +40,13 @@
 
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Barcode" Binding="{Binding Barcode}" Width="*"/>
-                <DataGridTextColumn Header="Κατηγορία" Binding="{Binding Category}" Width="*"/>
-                <DataGridTextColumn Header="Χώρα" Binding="{Binding Country}" Width="*"/>
-                <DataGridTextColumn Header="Απόθεμα" Binding="{Binding Stock}" Width="*"/>
+                <DataGridTextColumn Header="Κατηγορία" Binding="{Binding Κατηγορία}" Width="*"/>
+                <DataGridTextColumn Header="Χώρα" Binding="{Binding Χώρα}" Width="*"/>
+                <DataGridTextColumn Header="Απόθεμα" Binding="{Binding Απόθεμα}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
 
-        
+
         <GroupBox Grid.Row="1" Header="Ανάλυση Κόστους Επιλεγμένου Προϊόντος" 
               Foreground="#E3E3E3" Background="#3A3A3A" BorderBrush="#686868" 
               Margin="0,0,0,20" Padding="15" FontWeight="SemiBold">

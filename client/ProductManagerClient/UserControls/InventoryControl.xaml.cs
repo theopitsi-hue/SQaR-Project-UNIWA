@@ -16,14 +16,49 @@ using ManageProductsLib;
 
 namespace ProductManagerClient.UserControls
 {
-    /// <summary>
-    /// Interaction logic for InventoryControl.xaml
-    /// </summary>
     public partial class InventoryControl : UserControl
     {
-        public InventoryControl()
+        private List<Product> _products;
+
+        public InventoryControl(List<Product> products)
         {
             InitializeComponent();
+            _products = products;
+        }
+
+        public void RefreshInventory()
+        {
+            // Γέμισμα του πίνακα
+            dgProducts.ItemsSource = _products.Select(p => new ProductRow(p)).ToList();
+
+            // Υπολογισμός συνολικού κόστους αποθήκης μέσω του backend
+            double totalCost = LibFunctions.CalculateTotalCost(_products.ToArray());
+            lblTotalWarehouseCost.Text = $"{totalCost:F2} €";
+
+            // Μηδενισμός ανάλυσης επιλεγμένου προϊόντος
+            lblInitialPrice.Text = "0.00 €";
+            lblPriceWithTaxes.Text = "0.00 €";
+            lblDiscountAmount.Text = "0.00 €";
+            lblFinalPrice.Text = "0.00 €";
+        }
+
+        private void dgProducts_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (dgProducts.SelectedItem is ProductRow selectedRow)
+            {
+                Product prd = selectedRow.RawProduct;
+                double priceWithSupplyAndTaxes = 0;
+                double discountAmount = 0;
+                double finalPrice = 0;
+
+                // Υπολογισμός κόστους 
+                LibFunctions.CalculateCost(prd, ref priceWithSupplyAndTaxes, ref discountAmount, ref finalPrice);
+
+                lblInitialPrice.Text = $"{prd.price:F2} €";
+                lblPriceWithTaxes.Text = $"{priceWithSupplyAndTaxes:F2} €";
+                lblDiscountAmount.Text = $"{discountAmount:F2} €";
+                lblFinalPrice.Text = $"{finalPrice:F2} €";
+            }
         }
     }
 }
