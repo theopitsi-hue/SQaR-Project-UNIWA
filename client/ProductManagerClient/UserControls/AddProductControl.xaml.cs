@@ -64,32 +64,63 @@ namespace ProductManagerClient.UserControls
             }
 
             //  Έλεγχος αριθμητικών πεδίων
-            if (!int.TryParse(txtStock.Text, out int stock) || stock < 0 ||
-                !double.TryParse(txtPrice.Text, out double price) || price < 0 ||
+            if (txtStock.Text.Contains('-') || txtPrice.Text.Contains('-') || txtDiscount.Text.Contains('-') ||
+                !int.TryParse(txtStock.Text, out int stock) || stock <= 0 ||
+                !double.TryParse(txtPrice.Text, out double price) || price <= 0 ||
                 !int.TryParse(txtDiscount.Text, out int discount) || discount < 0 || discount > 100)
             {
-                lblSystemMessage.Text = "Ελέγξτε τους αριθμούς (Απόθεμα >= 0, Τιμή >= 0, Έκπτωση 0-100).";
+                lblSystemMessage.Text = "Ελέγξτε τους αριθμούς (Απόθεμα > 0, Τιμή > 0, Έκπτωση 0-100), Όχι χαρακτήρες \"-\".";
                 lblSystemMessage.Foreground = Brushes.IndianRed;
                 return;
             }
-
+            Product? existingPrd = _products.FirstOrDefault(p => p.barcode == barcode);
             //  Δημιουργία & Αποθήκευση Product
-            string country = LibFunctions.FindCountry(barcode);
-            string category = cmbCategory.SelectedItem?.ToString() ?? "Ηλεκτρονικά";
+            if (existingPrd != null)
+            {
+                string msg =
+                       $"Το προϊόν με Barcode {barcode} ({existingPrd.category}) υπάρχει ήδη στην αποθήκη!\n\n" +
+                       $"• Τρέχον Απόθεμα: {existingPrd.stock}  ➔  Νέο: {existingPrd.stock + stock}\n" +
+                       $"• Τρέχουσα Τιμή: {existingPrd.price:F2} €  ➔  Νέα: {price:F2} €\n" +
+                       $"• Τρέχουσα Έκπτωση: {existingPrd.discount}%  ➔  Νέα: {discount}%\n\n" +
+                       "Θέλετε να προστεθεί το απόθεμα και να ενημερωθούν η τιμή και η έκπτωση;";
 
-            Product newPrd = new Product(barcode, country, stock, category, price, discount);
-            _products.Add(newPrd);
+                ConfirmDialog dialog = new ConfirmDialog("Επιβεβαίωση Ενημέρωσης Προϊόντος", msg);
+                dialog.Owner = Window.GetWindow(this);
 
-            lblSystemMessage.Text = $"Το προϊόν ({barcode} - {country}) καταχωρήθηκε επιτυχώς!";
-            lblSystemMessage.Foreground = Brushes.LightGreen;
+                bool? isConfirmed = dialog.ShowDialog();
+                if (isConfirmed == false)
+                {
+                    lblSystemMessage.Text = "Η ενημέρωση ακυρώθηκε από τον χρήστη.";
+                    lblSystemMessage.Foreground = Brushes.Orange;
+                    return;
+                }
 
-            // Καθαρισμός φόρμας
-            txtBarcode.Clear();
-            txtStock.Clear();
-            txtPrice.Clear();
-            txtDiscount.Text = "0";
-            lblBarcodeStatus.Text = "...";
-            lblBarcodeStatus.Foreground = Brushes.White;
+                existingPrd.stock += stock;
+                existingPrd.price = price;
+                existingPrd.discount = discount;
+                lblSystemMessage.Text = $"Το προϊόν ({barcode} - {existingPrd.country}) ενημερώθηκε!";
+                lblSystemMessage.Foreground = Brushes.LightGreen;
+
+            }
+            else
+            {
+                string country = LibFunctions.FindCountry(barcode);
+                string category = cmbCategory.SelectedItem?.ToString() ?? "Ηλεκτρονικά";
+
+                Product newPrd = new Product(barcode, country, stock, category, price, discount);
+                _products.Add(newPrd);
+
+                lblSystemMessage.Text = $"Το προϊόν ({barcode} - {country}) καταχωρήθηκε επιτυχώς!";
+                lblSystemMessage.Foreground = Brushes.LightGreen;
+
+                // Καθαρισμός φόρμας
+                txtBarcode.Clear();
+                txtStock.Clear();
+                txtPrice.Clear();
+                txtDiscount.Text = "0";
+                lblBarcodeStatus.Text = "...";
+                lblBarcodeStatus.Foreground = Brushes.White;
+            }
         }
     }
 }
