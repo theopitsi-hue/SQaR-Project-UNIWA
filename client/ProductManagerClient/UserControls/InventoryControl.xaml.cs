@@ -31,8 +31,17 @@ namespace ProductManagerClient.UserControls
             // Γέμισμα του πίνακα
             dgProducts.ItemsSource = _products.Select(p => new ProductRow(p)).ToList();
 
-            // Υπολογισμός συνολικού κόστους αποθήκης μέσω του backend
-            double totalCost = LibFunctions.CalculateTotalCost(_products.ToArray());
+            // Υπολογισμός συνολικού κόστους αποθήκης 
+            double totalCost = 0;
+            foreach (var product in _products)
+            {
+                double priceWithSupplyAndTaxes = 0;
+                double discountAmount = 0;
+                double finalPrice = 0;
+                // Υπολογισμός κόστους 
+                LibFunctions.CalculateCost(product, ref priceWithSupplyAndTaxes, ref discountAmount, ref finalPrice);
+                totalCost += finalPrice * product.stock;
+            }
             lblTotalWarehouseCost.Text = $"{totalCost:F2} €";
 
             // Μηδενισμός ανάλυσης επιλεγμένου προϊόντος
